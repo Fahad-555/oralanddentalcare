@@ -1742,13 +1742,46 @@ renderCalendar();
 
 function submitBook() {
   if(!selectedDate) { alert('Please select a date.'); return; }
-  if(!document.getElementById('bookName').value.trim()) { alert('Please enter your name.'); return; }
-  if(!document.getElementById('bookPhone').value.trim()) { alert('Please enter your phone number.'); return; }
-  const d = selectedDate.toDateString();
-  const t = document.getElementById('bookTime').value || 'any available time';
-  const waMsg = encodeURIComponent(`Hello! I'd like to book an appointment on ${d} at ${t}.\n\nName: ${document.getElementById('bookName').value}\nPhone: ${document.getElementById('bookPhone').value}\nService: ${document.getElementById('bookService').value || 'General'}`);
-  window.open(`https://wa.me/923135233930?text=${waMsg}`, '_blank');
-  closeModal('bookModal');
+  const name = document.getElementById('bookName').value.trim();
+  const phone = document.getElementById('bookPhone').value.trim();
+  if(!name) { alert('Please enter your name.'); return; }
+  if(!phone) { alert('Please enter your phone number.'); return; }
+
+  const btn = document.querySelector('#bookModal .btn-primary');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  const formData = new FormData();
+  formData.append('_subject', '📅 New Booking — Oral & Dental Care');
+  formData.append('Form', 'Book Appointment (Calendar)');
+  formData.append('Full Name', name);
+  formData.append('Phone', phone);
+  formData.append('Preferred Date', selectedDate.toDateString());
+  formData.append('Preferred Time', document.getElementById('bookTime').value || 'Not selected');
+  formData.append('Service', document.getElementById('bookService').value || 'Not specified');
+
+  fetch('https://formspree.io/f/YOUR_FORM_ID', {
+    method: 'POST',
+    body: formData,
+    headers: { 'Accept': 'application/json' }
+  }).then(res => {
+    btn.textContent = 'Confirm Appointment ✓';
+    btn.disabled = false;
+    if(res.ok) {
+      closeModal('bookModal');
+      const toast = document.createElement('div');
+      toast.style.cssText = 'position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#0ea5e9;color:#fff;padding:14px 28px;border-radius:14px;font-weight:700;font-size:14px;z-index:9999;box-shadow:0 6px 24px rgba(0,0,0,0.2);text-align:center;';
+      toast.innerHTML = '✅ Appointment received!<br><small style="font-weight:400;">We will contact you soon.</small>';
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    } else {
+      alert('Something went wrong. Please call us at +92 313 523 3930.');
+    }
+  }).catch(() => {
+    btn.textContent = 'Confirm Appointment ✓';
+    btn.disabled = false;
+    alert('Network error. Please call us at +92 313 523 3930.');
+  });
 }
 
 /* ---- PATIENT APPOINTMENT ---- */
@@ -1769,16 +1802,42 @@ function submitAppoint() {
   if(!name) { alert('Please enter your name.'); return; }
   if(!phone) { alert('Please enter your phone number.'); return; }
 
-  const service = document.getElementById('apptService').value;
-  const notes = document.getElementById('apptNotes').value;
-  const visits = patientType === 'returning' ? document.getElementById('apptVisits').value : '';
+  const btn = document.querySelector('#appointModal .btn-primary');
+  btn.textContent = 'Submitting...';
+  btn.disabled = true;
 
-  let waMsg = `*Appointment Request — Oral and Dental Care*\n\n*Type:* ${patientType === 'new' ? 'New Patient' : 'Returning Patient'}\n*Name:* ${name}\n*Phone:* ${phone}\n*Service:* ${service || 'Not specified'}\n*Notes:* ${notes || 'None'}`;
-  if(visits) waMsg += `\n*Previous Visits:* ${visits}`;
+  const formData = new FormData();
+  formData.append('_subject', '🦷 New Appointment — Oral & Dental Care');
+  formData.append('Form', 'Appointment Form (Enquiry)');
+  formData.append('Patient Type', patientType === 'new' ? 'New Patient' : 'Returning Patient');
+  formData.append('Full Name', name);
+  formData.append('Phone', phone);
+  formData.append('Email', document.getElementById('apptEmail').value || 'Not provided');
+  formData.append('Date of Birth', document.getElementById('apptDob').value || 'Not provided');
+  formData.append('Service', document.getElementById('apptService').value || 'Not specified');
+  formData.append('Notes', document.getElementById('apptNotes').value || 'None');
+  if(patientType === 'returning') {
+    formData.append('Previous Visits', document.getElementById('apptVisits').value || 'Not specified');
+  }
 
-  window.open(`https://wa.me/923135233930?text=${encodeURIComponent(waMsg)}`, '_blank');
-  document.getElementById('step1').style.display = 'none';
-  document.getElementById('apptSuccess').style.display = 'block';
+  fetch('https://formspree.io/f/YOUR_FORM_ID', {
+    method: 'POST',
+    body: formData,
+    headers: { 'Accept': 'application/json' }
+  }).then(res => {
+    btn.textContent = 'Submit Appointment Request 🦷';
+    btn.disabled = false;
+    if(res.ok) {
+      document.getElementById('step1').style.display = 'none';
+      document.getElementById('apptSuccess').style.display = 'block';
+    } else {
+      alert('Something went wrong. Please call us at +92 313 523 3930.');
+    }
+  }).catch(() => {
+    btn.textContent = 'Submit Appointment Request 🦷';
+    btn.disabled = false;
+    alert('Network error. Please call us at +92 313 523 3930.');
+  });
 }
 
 /* ---- LIVE CHAT ---- */
