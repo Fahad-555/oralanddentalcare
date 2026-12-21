@@ -1,0 +1,337 @@
+/* ============================================================
+   SHARED STYLES FOR STATIC PAGES
+   (About / Contact / Privacy Policy / Disclaimer)
+   Reuses the same tokens as index.html for visual consistency.
+============================================================ */
+:root {
+  --blue: #0ea5e9;
+  --blue-dark: #0369a1;
+  --blue-light: #38bdf8;
+  --gold: #c9a84c;
+  --white: #ffffff;
+  --off-white: #f0f7ff;
+  --text: #1a1a2e;
+  --text-muted: #5a6a72;
+  --radius: 12px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2.5px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.top-bar {
+  background: #0c3a5c;
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+  padding: 6px 16px;
+  letter-spacing: .5px;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: #0c3a5c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+}
+
+/* ================= LOGO ================= */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 4px;
+}
+
+.logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.logo-text strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.logo-text span {
+  font-size: 12px;
+  color: rgba(255,255,255,.7);
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+/* ======================================== */
+
+.nav-back {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid rgba(255,255,255,.3);
+  padding: 8px 14px;
+  border-radius: 100px;
+  transition: background .2s;
+}
+
+.nav-back:hover {
+  background: rgba(255,255,255,.1);
+}
+
+.static-page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 44px 20px 60px;
+}
+
+.section-label.light {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue-dark);
+  text-align: left;
+}
+
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 6vw, 36px);
+  font-weight: 700;
+  margin: 6px 0 8px;
+  color: var(--text);
+}
+
+.divider {
+  width: 48px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 3px;
+  margin: 12px 0 28px;
+}
+
+.static-page h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 28px 0 10px;
+}
+
+.static-page p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.static-page a {
+  color: var(--blue-dark);
+  font-weight: 600;
+}
+
+.static-list {
+  list-style: none;
+  margin-top: 8px;
+}
+
+.static-list li {
+  font-size: 14px;
+  color: var(--text);
+  padding: 10px 14px;
+  background: var(--off-white);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.static-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+@media (min-width: 520px) {
+  .contact-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.contact-card {
+  background: var(--off-white);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: left;
+}
+
+.contact-card i {
+  font-size: 22px;
+  color: var(--blue-dark);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.contact-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.contact-card p {
+  font-size: 13px;
+  margin: 0;
+}
+
+.contact-card a {
+  color: var(--blue-dark);
+}
+
+.map-wrap {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  height: 280px;
+}
+
+.map-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+footer {
+  background: linear-gradient(160deg, #0c3a5c 0%, #0f2e4a 100%);
+  color: rgba(255,255,255,.82);
+  padding: 40px 24px 28px;
+}
+
+.footer-inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.footer-logo-icon {
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.footer-logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.footer-logo-text strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.footer-logo-text span {
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+}
+
+.footer-links-heading {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.footer-links {
+  list-style: none;
+  margin-bottom: 20px;
+}
+
+.footer-links li {
+  margin-bottom: 7px;
+}
+
+.footer-links a {
+  font-size: 13px;
+  color: rgba(255,255,255,.7);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--blue-light);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding-top: 18px;
+  font-size: 12px;
+  color: rgba(255,255,255,.4);
+}
+
+/* AEO additions 2026-12-06: FAQ blocks on static pages */
+.section.faq { margin: 32px 0; }
+.section.faq h2 { margin-bottom: 12px; }
+.faq-item { border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 10px; padding: 12px 16px; background: #fff; }
+.faq-item summary { font-weight: 600; cursor: pointer; color: #0c3a5c; }
+.faq-answer { margin-top: 8px; }

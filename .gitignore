@@ -1,0 +1,11 @@
+# Secrets — never commit
+api/config.php
+.env
+*.env
+
+# Backups / server leftovers — never commit
+*.bak
+*.bak-*
+*-bak*.zip
+*.zip
+wp/

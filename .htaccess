@@ -100,3 +100,16 @@ Options -Indexes
 <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml
 </IfModule>
+
+# ------------------------------------------------------------------
+# Clean URLs + custom 404 (added 2026-12-21 GitHub sync, matches live)
+# /about -> pages/about.html ; /services/dental-implants -> pages/services/dental-implants.html
+# ------------------------------------------------------------------
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{DOCUMENT_ROOT}/pages/$1.html -f
+    RewriteRule ^(.+?)/?$ pages/$1.html [L]
+</IfModule>
